@@ -1,0 +1,43 @@
+@startuml
+entity aluno {
+  +ID_aluno : INT <<PK>>
+  status: VARCHAR(100)
+  nome : VARCHAR(100)
+  CPF : VARCHAR(14) <<UNIQUE>>
+  endereco : VARCHAR(200)
+  telefone : VARCHAR(15)
+  Email : VARCHAR(100)
+  data_nascimento : DATE
+  data_matricula : DATE
+}
+
+entity Plano {
+  +ID_plano : INT <<PK>>
+  tipoDeAssinatura : VARCHAR(50)
+  Data_de_Inicio : DATE
+  Status_do_plano : INT
+  valor_mensal : DECIMAL(10,2)
+  Beneficio_incluidos : VARCHAR(100)
+}
+
+entity TreinoseFichas {
+  +ID_TreinoseFichas : INT <<PK>>
+  data_criacao : DATE
+  instrutor_responsavel : VARCHAR(100)
+  serie_e_repeticao : VARCHAR(50)
+}
+
+entity Exercicio {
+  +ID_exercicio : INT <<PK>>
+  nome_exercicio : VARCHAR(100)
+  grupo_muscular : VARCHAR(50)
+  tipo_exercicio : VARCHAR(50)
+  numero_series_padrao : INT
+  carga_recomendada : DECIMAL(10,2)
+}
+
+aluno ||--o{ Plano : Rel
+aluno ||--o{ TreinoseFichas : Rel
+TreinoseFichas ||--o{ Exercicio : Rel
+
+@enduml
